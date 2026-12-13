@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository holds AGPL-3.0 licensed MATLAB signal-processing, calibration, and visualization tools for Neutron TimeCube (NTC) detector data, including DRS4 waveform processing and timebase calibration. The viewer is launched by running `NTCviewer` from `viewer/NTCviewer.m`, which requires MATLAB R2018a or newer plus the `functions-matlab` and `miniTimeCube` repositories on the MATLAB path.
+MATLAB DRS4 waveform processing, timebase calibration, and viewer for Neutron TimeCube (NTC) data; `viewer/NTCviewer.m` is the entry point.
 
 ## Core Principles (CRITICAL)
 
@@ -27,3 +25,18 @@ After opening a PR:
 3. Hand off or merge only on a clean final pass: one cold full-diff review returning LGTM with no findings, on a head that is still live at merge time.
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
 5. After the PR merges, clean up: remove local worktrees and branches for it, then `git checkout main && git pull`.
+
+## Commands
+
+```matlab
+addpath(genpath('/path/to/ntc'))
+addpath(genpath('/path/to/functions-matlab'))
+addpath(genpath('/path/to/miniTimeCube')) % shared MTC mapping and calibration helpers
+NTCviewer
+```
+
+- There is no build or test suite and CI never runs MATLAB: `format.yml` runs Prettier (Markdown/YAML), codespell, and lychee link checks with `python: false`, and `cla.yml` checks CLA signatures. Verify MATLAB changes by running the affected entry point in MATLAB R2018a or newer.
+
+## Pitfalls
+
+- `timebase.2674.mat`, `timebase.2675.mat`, and `NTCIRSDinputcube.mat` are loaded by bare file name (`load timebase.2674.mat`), so renaming or moving them breaks `triggerCell2timebase.m`, `mapping/plotNTC.m`, and `viewer/NTCviewer.m`.
