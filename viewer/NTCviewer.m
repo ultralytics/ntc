@@ -65,7 +65,7 @@ G.SRCCHi = MTCpixelID2SRCCH(1:1536);
 load MTCoffsets.mat; G.offsets=map; %pixel offsets (1-1536);
 H = design(fdesign.lowpass('Fp,Fst',0.01,.2), 'equiripple');  % Design an FIR equiripple filter
 H.Arithmetic = class(single(1));  G.filter = H;
-assignin('base','G',G)
+assignin('base','G',G) % codespell:ignore assignin
 
 dt = max(G.unixTime)/1E6-minnonzero(G.unixTime)/1E6; %(s)
 fprintf('\n%g events over %.1f s (%.1f Hz)\n%g missing unix times',G.ne,dt,G.ne/(dt),sum(G.unixTime==0));
@@ -101,7 +101,7 @@ if G.promptFlag
 else
     G.promptFlag=true;   varargin{1}.String='DELAYED';
 end
-assignin('base','G',G)
+assignin('base','G',G) % codespell:ignore assignin
 fcnplot1MTCevent;
 end
 
